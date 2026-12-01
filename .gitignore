@@ -1,0 +1,19 @@
+# data and outputs (HAMMER project data are not public)
+*.h5oina
+*.h5
+*.parquet
+store/
+features/
+*_out/
+stageA_labels/
+predictor.json
+conditions.csv
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
