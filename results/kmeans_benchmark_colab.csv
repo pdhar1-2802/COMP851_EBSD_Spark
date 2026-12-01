@@ -1,0 +1,5 @@
+maps,points,sklearn_s_per_iter_1thread,sklearn_s_per_iter_2threads,spark_s_per_iter_1thread,spark_s_per_iter_2threads,converged_state_agreement_ARI
+5,2127779,0.212,0.214,7.62,7.82,0.907
+10,4174997,0.452,0.535,14.75,15.14,0.961
+20,8233185,0.842,0.853,28.13,28.69,0.976
+40,17545596,1.868,1.825,61.22,58.16,0.980

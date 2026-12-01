@@ -1,0 +1,9 @@
+pyspark>=4.0,<4.1
+numpy
+pandas<3
+pyarrow
+scipy
+scikit-learn
+matplotlib
+h5py
+orix

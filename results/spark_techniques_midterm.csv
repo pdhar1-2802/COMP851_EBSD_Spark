@@ -1,0 +1,19 @@
+technique,variant,data_read_or_shuffled,time_s,note
+push-down,all columns all maps (read),810 MiB,15.5,full scan
+push-down,1 column all maps (read),99.6 MiB,2.1,projection
+push-down,1 column 1 map (read),2.94 MiB,0.20,0.36% of data
+push-down,1 column 1 tile (read),0.244 MiB,0.13,0.03% of data
+per-grain GOS (4 maps),RDD groupByKey (shuffled),12.27 MiB,23.3,no combiner
+per-grain GOS (4 maps),RDD reduceByKey (shuffled),0.229 MiB,19.8,combiner
+per-grain GOS (4 maps),RDD mapPartitions (shuffled),0.229 MiB,14.9,combiner per partition
+per-grain GOS (4 maps),DataFrame groupBy.agg (shuffled),0.289 MiB,2.5,about 6x faster than best RDD
+query plan,Spark SQL = DataFrame,,0.3,same physical plan
+query plan,RDD Python lambda,,33.1,about 110x slower
+UDF,native functions,,0.66-1.39,
+UDF,pandas UDF,,3.1-4.4,
+UDF,Python UDF,,6.2-6.7,
+join,broadcast (rows shuffled),220 rows,24.5,
+join,sort-merge (rows shuffled),20.6 M rows,42.0,
+cache,iterative job without/with cache,,15.7 / 11.8,1.33x
+quantiles,exact NumPy vs Spark approxQuantile (18.3 M values),,2.0 / 13-14,single node faster
+neighbourhood test,single node vs Spark (all maps),430 MiB shuffled (Spark),10.9 / 61.1,single node faster
